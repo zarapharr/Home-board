@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="min-h-screen font-sans antialiased transition-colors duration-700">
+    <div class="aurora" aria-hidden="true">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+      <div class="grain"></div>
+    </div>
+
+    <main class="relative mx-auto max-w-[1400px] px-6 py-8 lg:px-10 lg:py-10">
+      <!-- Top bar -->
+      <header class="mb-8 flex items-center justify-between reveal" style="--d: 0ms">
+        <div class="flex items-center gap-4">
+          <div class="glass rounded-2xl px-3 py-2 flex items-center gap-3">
+            <div class="avatar">
+              <span>JL</span>
+            </div>
+            <div class="leading-tight">
+              <div class="text-sm font-semibold">Jerrod Lew</div>
+              <div class="flex items-center gap-1.5 text-xs opacity-70">
+                <span class="status-dot"></span>
+                Focused · Deep work
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-3">
+          <div class="glass rounded-full px-4 py-2 text-xs opacity-80 font-mono">
+            <span id="location">San Francisco</span> · <span id="weather">62° Clear</span>
+          </div>
+          <button id="themeToggle" class="glass rounded-full h-10 w-10 grid place-items-center hover:scale-105 active:scale-95 transition">
+            <svg class="sun hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Greeting -->
+      <section class="mb-8 flex flex-col gap-1 reveal" style="--d: 80ms">
+        <div class="text-xs uppercase tracking-[0.2em] opacity-60" id="dateLine">Saturday, April 19</div>
+        <h1 class="text-4xl md:text-5xl font-light tracking-tight">
+          <span class="opacity-60">Good</span>
+          <span id="greetTime" class="font-medium">evening</span><span class="opacity-60">,</span>
+          <span class="font-medium">Jerrod.</span>
+        </h1>
+        <div class="mt-2 font-mono text-xs opacity-60" id="clock">00:00:00</div>
+      </section>
+
+      <!-- Grid -->
+      <section class="grid grid-cols-12 gap-4 auto-rows-[110px]">
+        <!-- Calendar -->
+        <article class="card col-span-12 md:col-span-5 row-span-3 reveal" style="--d: 160ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">April</div>
+              <h2 class="card-title">Calendar</h2>
+            </div>
+            <div class="text-xs opacity-60 font-mono">4 events today</div>
+          </header>
+
+          <div class="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] opacity-60">
+            <div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div>S</div>
+          </div>
+          <div id="calGrid" class="mt-1 grid grid-cols-7 gap-1 text-center text-xs"></div>
+
+          <ul class="mt-5 space-y-2">
+            <li class="event">
+              <div class="event-bar" style="--c: 180 95% 70%"></div>
+              <div class="flex-1">
+                <div class="text-sm font-medium">Design review · Home OS v2</div>
+                <div class="text-xs opacity-60">10:00 — 10:45 · Figma room</div>
+              </div>
+              <div class="text-[10px] font-mono opacity-60">Now</div>
+            </li>
+            <li class="event">
+              <div class="event-bar" style="--c: 280 80% 75%"></div>
+              <div class="flex-1">
+                <div class="text-sm font-medium">1:1 with Priya</div>
+                <div class="text-xs opacity-60">13:30 — 14:00</div>
+              </div>
+            </li>
+            <li class="event">
+              <div class="event-bar" style="--c: 30 95% 70%"></div>
+              <div class="flex-1">
+                <div class="text-sm font-medium">Gym · Push day</div>
+                <div class="text-xs opacity-60">18:00 — 19:15</div>
+              </div>
+            </li>
+            <li class="event">
+              <div class="event-bar" style="--c: 150 70% 70%"></div>
+              <div class="flex-1">
+                <div class="text-sm font-medium">Dinner with M.</div>
+                <div class="text-xs opacity-60">20:30 · Nopa</div>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Health rings -->
+        <article class="card col-span-12 md:col-span-4 row-span-2 reveal" style="--d: 240ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Today</div>
+              <h2 class="card-title">Activity</h2>
+            </div>
+            <div class="text-xs opacity-60 font-mono">62% of goals</div>
+          </header>
+          <div class="mt-2 grid grid-cols-[auto_1fr] items-center gap-6">
+            <svg viewBox="0 0 120 120" class="h-[140px] w-[140px]">
+              <g transform="translate(60 60)">
+                <circle r="50" class="ring-track" />
+                <circle r="50" class="ring ring-move" pathLength="100" stroke-dasharray="78 100" />
+                <circle r="38" class="ring-track" />
+                <circle r="38" class="ring ring-ex" pathLength="100" stroke-dasharray="55 100" />
+                <circle r="26" class="ring-track" />
+                <circle r="26" class="ring ring-stand" pathLength="100" stroke-dasharray="90 100" />
+              </g>
+            </svg>
+            <dl class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <dt class="opacity-60">Move</dt>
+                <dd class="text-lg font-semibold">612<span class="opacity-50 text-sm font-normal"> / 780 kcal</span></dd>
+              </div>
+              <div>
+                <dt class="opacity-60">Exercise</dt>
+                <dd class="text-lg font-semibold">33<span class="opacity-50 text-sm font-normal"> / 60 min</span></dd>
+              </div>
+              <div>
+                <dt class="opacity-60">Steps</dt>
+                <dd class="text-lg font-semibold">8,412</dd>
+              </div>
+              <div>
+                <dt class="opacity-60">Stand</dt>
+                <dd class="text-lg font-semibold">9<span class="opacity-50 text-sm font-normal"> / 12 hr</span></dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <!-- Music -->
+        <article class="card col-span-12 md:col-span-3 row-span-2 reveal" style="--d: 320ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Now Playing</div>
+              <h2 class="card-title">Music</h2>
+            </div>
+          </header>
+          <div class="mt-3 flex items-center gap-3">
+            <div class="album">
+              <div class="album-inner"></div>
+            </div>
+            <div class="min-w-0">
+              <div class="truncate text-sm font-semibold">Midnight City</div>
+              <div class="truncate text-xs opacity-60">M83 · Hurry Up, We're Dreaming</div>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="progress"><span id="musicBar" style="width: 42%"></span></div>
+            <div class="mt-1 flex justify-between font-mono text-[10px] opacity-60">
+              <span>1:48</span><span>4:02</span>
+            </div>
+          </div>
+          <div class="mt-2 flex items-center justify-center gap-5 opacity-80">
+            <button class="btn-ico" aria-label="Previous">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12L9 12z"/></svg>
+            </button>
+            <button class="btn-ico btn-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="btn-ico" aria-label="Next">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor"><path d="M16 6h2v12h-2zM4 6v12l11-6z"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Steps chart -->
+        <article class="card col-span-12 md:col-span-4 row-span-2 reveal" style="--d: 400ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Last 7 days</div>
+              <h2 class="card-title">Steps</h2>
+            </div>
+            <div class="text-xs opacity-60 font-mono">avg 9,204</div>
+          </header>
+          <svg id="stepsChart" viewBox="0 0 320 130" class="mt-3 w-full h-[130px]"></svg>
+        </article>
+
+        <!-- Sleep / Water / Mood -->
+        <article class="card col-span-6 md:col-span-3 row-span-2 reveal" style="--d: 480ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Last night</div>
+              <h2 class="card-title">Sleep</h2>
+            </div>
+          </header>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-light">7</span>
+            <span class="opacity-60 text-sm">h</span>
+            <span class="text-3xl font-light ml-1">42</span>
+            <span class="opacity-60 text-sm">m</span>
+          </div>
+          <div class="mt-3 h-10 w-full">
+            <svg viewBox="0 0 200 40" class="w-full h-full">
+              <g id="sleepBars"></g>
+            </svg>
+          </div>
+          <div class="mt-1 flex justify-between text-[10px] opacity-60 font-mono"><span>23:12</span><span>06:54</span></div>
+        </article>
+
+        <!-- Emails -->
+        <article class="card col-span-12 md:col-span-5 row-span-2 reveal" style="--d: 560ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Inbox</div>
+              <h2 class="card-title">Critical emails</h2>
+            </div>
+            <div class="text-xs opacity-60 font-mono">3 unread</div>
+          </header>
+          <ul class="mt-3 space-y-2">
+            <li class="email">
+              <div class="avatar avatar-sm" style="--ac: 280 70% 60%">SA</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2"><span class="font-medium text-sm truncate">Sarah Ahn</span><span class="text-[10px] opacity-60 font-mono ml-auto">09:42</span></div>
+                <div class="truncate text-xs opacity-70">Re: Series B — can we talk before the board call?</div>
+              </div>
+              <span class="dot"></span>
+            </li>
+            <li class="email">
+              <div class="avatar avatar-sm" style="--ac: 180 80% 55%">DM</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2"><span class="font-medium text-sm truncate">Daniel M.</span><span class="text-[10px] opacity-60 font-mono ml-auto">08:12</span></div>
+                <div class="truncate text-xs opacity-70">Home OS — handoff specs &amp; tokens attached</div>
+              </div>
+              <span class="dot"></span>
+            </li>
+            <li class="email">
+              <div class="avatar avatar-sm" style="--ac: 30 90% 60%">ST</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2"><span class="font-medium text-sm truncate">Stripe</span><span class="text-[10px] opacity-60 font-mono ml-auto">Yesterday</span></div>
+                <div class="truncate text-xs opacity-70">Your April invoice is ready</div>
+              </div>
+              <span class="dot"></span>
+            </li>
+            <li class="email opacity-60">
+              <div class="avatar avatar-sm" style="--ac: 150 60% 55%">LN</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2"><span class="font-medium text-sm truncate">LinkedIn</span><span class="text-[10px] opacity-60 font-mono ml-auto">Yesterday</span></div>
+                <div class="truncate text-xs opacity-70">5 people viewed your profile</div>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Projects -->
+        <article class="card col-span-12 md:col-span-4 row-span-2 reveal" style="--d: 640ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">In progress</div>
+              <h2 class="card-title">Projects</h2>
+            </div>
+          </header>
+          <ul class="mt-3 space-y-3">
+            <li class="project">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">Home OS · v2</span>
+                <span class="text-[10px] font-mono opacity-60">72%</span>
+              </div>
+              <div class="progress mt-1"><span style="width: 72%; --c: 180 95% 70%"></span></div>
+            </li>
+            <li class="project">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">Marketing site</span>
+                <span class="text-[10px] font-mono opacity-60">41%</span>
+              </div>
+              <div class="progress mt-1"><span style="width: 41%; --c: 280 80% 75%"></span></div>
+            </li>
+            <li class="project">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium">Investor update — Q2</span>
+                <span class="text-[10px] font-mono opacity-60">15%</span>
+              </div>
+              <div class="progress mt-1"><span style="width: 15%; --c: 30 95% 70%"></span></div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Water / Mood small -->
+        <article class="card col-span-6 md:col-span-3 row-span-2 reveal" style="--d: 720ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Wellness</div>
+              <h2 class="card-title">Mood &amp; water</h2>
+            </div>
+          </header>
+          <div class="mt-3 flex items-center gap-3">
+            <div class="water">
+              <div class="water-fill" style="--h: 68%"></div>
+              <span class="water-label">1.7L</span>
+            </div>
+            <div class="flex-1">
+              <div class="text-xs opacity-60 mb-1">Mood</div>
+              <div class="flex items-center gap-1.5">
+                <span class="mood">😌</span>
+                <span class="mood">🙂</span>
+                <span class="mood active">😀</span>
+                <span class="mood">😄</span>
+                <span class="mood">🤩</span>
+              </div>
+              <div class="text-[11px] opacity-60 mt-2">Feeling good. 3rd day of streak.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- World map -->
+        <article class="card col-span-12 md:col-span-7 row-span-3 reveal" style="--d: 800ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Network · live</div>
+              <h2 class="card-title">World</h2>
+            </div>
+            <div class="text-xs opacity-60 font-mono">4 friends online</div>
+          </header>
+          <div class="relative mt-2">
+            <svg id="worldMap" viewBox="0 0 800 360" class="w-full"></svg>
+            <div class="pin" style="left: 14%; top: 52%"><span>SF</span></div>
+            <div class="pin" style="left: 44%; top: 40%"><span>LDN</span></div>
+            <div class="pin" style="left: 52%; top: 44%"><span>BLN</span></div>
+            <div class="pin" style="left: 77%; top: 50%"><span>TYO</span></div>
+          </div>
+        </article>
+
+        <!-- Focus / timer -->
+        <article class="card col-span-12 md:col-span-5 row-span-3 reveal" style="--d: 880ms">
+          <header class="card-head">
+            <div>
+              <div class="card-eyebrow">Deep work</div>
+              <h2 class="card-title">Focus session</h2>
+            </div>
+            <div class="text-xs opacity-60 font-mono">#4 today</div>
+          </header>
+          <div class="mt-6 flex flex-col items-center">
+            <div class="focus-ring">
+              <svg viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="72" class="ring-track" />
+                <circle cx="80" cy="80" r="72" class="ring ring-focus" pathLength="100" stroke-dasharray="66 100" transform="rotate(-90 80 80)" />
+              </svg>
+              <div class="focus-time">
+                <div class="font-mono text-3xl">18:24</div>
+                <div class="text-[11px] opacity-60">until break</div>
+              </div>
+            </div>
+            <div class="mt-5 flex items-center gap-2 text-xs opacity-70">
+              <span class="status-dot"></span> Do Not Disturb · notifications paused
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="chip">Pause</button>
+              <button class="chip">Skip</button>
+              <button class="chip">+5m</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="mt-10 flex items-center justify-between text-[11px] opacity-50 font-mono">
+        <span>HOME OS · v0.1</span>
+        <span>↑ ↓ to navigate · ⌘K to search</span>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
